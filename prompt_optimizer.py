@@ -4,7 +4,12 @@ from datetime import datetime
 import os
 
 
-openai.api_key = 'your-api-key-here'
+openai.api_key = os.environ.get("OPENAI_API_KEY")
+if not openai.api_key:
+    raise SystemExit(
+        "OPENAI_API_KEY is not set. Copy .env.example to .env and add your key, "
+        "or export OPENAI_API_KEY in your shell before running this script."
+    )
 
 class PromptOptimizer:
     def __init__(self):
