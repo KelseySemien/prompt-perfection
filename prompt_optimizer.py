@@ -1,15 +1,17 @@
-import openai
+from openai import OpenAI
 import pandas as pd
 from datetime import datetime
 import os
 
 
-openai.api_key = os.environ.get("OPENAI_API_KEY")
-if not openai.api_key:
+api_key = os.environ.get("OPENAI_API_KEY")
+if not api_key:
     raise SystemExit(
         "OPENAI_API_KEY is not set. Copy .env.example to .env and add your key, "
         "or export OPENAI_API_KEY in your shell before running this script."
     )
+
+client = OpenAI(api_key=api_key)
 
 class PromptOptimizer:
     def __init__(self):
@@ -33,7 +35,7 @@ class PromptOptimizer:
             full_prompt = f"{prompt}\n\nInput: {test_input}"
             
             # Call OpenAI API
-            response = openai.ChatCompletion.create(
+            response = client.chat.completions.create(
                 model="gpt-3.5-turbo",  # Using GPT-3.5 (cheaper than GPT-4)
                 messages=[
                     {"role": "system", "content": "You are a helpful assistant."},
